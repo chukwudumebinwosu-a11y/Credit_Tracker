@@ -584,6 +584,7 @@ extension UsageStore {
             await self.recordPlanUtilizationHistorySample(provider: .codex, snapshot: backfilled)
             self.recordCodexHistoricalSampleIfNeeded(snapshot: backfilled)
         case let .failure(error):
+            self.handleProviderSubscriptionReminders(provider: .codex)
             guard let message = self.tokenAccountErrorMessage(error) else {
                 self.errors[.codex] = nil
                 return
@@ -636,6 +637,7 @@ extension UsageStore {
                 account: account)
         case let .failure(error):
             await MainActor.run {
+                self.handleProviderSubscriptionReminders(provider: provider)
                 guard let message = self.tokenAccountErrorMessage(error) else {
                     self.errors[provider] = nil
                     return

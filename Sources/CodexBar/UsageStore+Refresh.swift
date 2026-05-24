@@ -170,6 +170,9 @@ extension UsageStore {
             if shouldConsumeClaudeKeychainFingerprint {
                 _ = await Self.consumeClaudeKeychainFingerprintChangeWithoutPrompt()
             }
+            await MainActor.run {
+                self.handleProviderSubscriptionReminders(provider: provider)
+            }
             await self.handleProviderFetchFailure(provider: provider, error: error)
         }
     }
