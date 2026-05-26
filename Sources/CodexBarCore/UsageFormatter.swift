@@ -288,4 +288,29 @@ public enum UsageFormatter {
         }
         return cleaned
     }
+
+    public static func formatEnergy(_ kwh: Double) -> String {
+        let wh = kwh * 1000.0
+        if wh < 1000.0 {
+            return "\(self.compactDecimal(wh)) Wh"
+        }
+        return "\(self.compactDecimal(kwh)) kWh"
+    }
+
+    public static func formatCO2(_ kg: Double) -> String {
+        let g = kg * 1000.0
+        if g < 1000.0 {
+            return "\(self.compactDecimal(g)) g"
+        }
+        return "\(self.compactDecimal(kg)) kg"
+    }
+
+    private static func compactDecimal(_ value: Double) -> String {
+        if value >= 10.0 {
+            return String(format: "%.0f", value.rounded())
+        }
+        var formatted = String(format: "%.1f", value)
+        if formatted.hasSuffix(".0") { formatted.removeLast(2) }
+        return formatted
+    }
 }

@@ -1,3 +1,4 @@
+// swiftlint:disable file_length
 import AppKit
 import CodexBarCore
 import SwiftUI
@@ -86,6 +87,46 @@ struct UsageMenuCardView: View {
             let hintLine: String?
             let errorLine: String?
             let errorCopyText: String?
+            let energySessionLine: String?
+            let co2SessionLine: String?
+            let energyMonthLine: String?
+            let co2MonthLine: String?
+            let environmentalImpactHintLine: String?
+
+            init(
+                sessionLine: String,
+                monthLine: String,
+                hintLine: String? = nil,
+                errorLine: String? = nil,
+                errorCopyText: String? = nil,
+                energySessionLine: String? = nil,
+                co2SessionLine: String? = nil,
+                energyMonthLine: String? = nil,
+                co2MonthLine: String? = nil,
+                environmentalImpactHintLine: String? = nil)
+            {
+                self.sessionLine = sessionLine
+                self.monthLine = monthLine
+                self.hintLine = hintLine
+                self.errorLine = errorLine
+                self.errorCopyText = errorCopyText
+                self.energySessionLine = energySessionLine
+                self.co2SessionLine = co2SessionLine
+                self.energyMonthLine = energyMonthLine
+                self.co2MonthLine = co2MonthLine
+                self.environmentalImpactHintLine = environmentalImpactHintLine
+            }
+
+            var environmentalImpactLines: [String] {
+                [
+                    self.energySessionLine,
+                    self.co2SessionLine,
+                    self.energyMonthLine,
+                    self.co2MonthLine,
+                ]
+                    .compactMap(\.self)
+                    .filter { !$0.isEmpty }
+            }
         }
 
         struct ProviderCostSection {
@@ -197,6 +238,12 @@ struct UsageMenuCardView: View {
                                 .font(.footnote)
                             Text(tokenUsage.monthLine)
                                 .font(.footnote)
+
+                            EnvironmentalImpactSectionView(
+                                lines: tokenUsage.environmentalImpactLines,
+                                hintLine: tokenUsage.environmentalImpactHintLine,
+                                textFont: .footnote)
+
                             if let hint = tokenUsage.hintLine, !hint.isEmpty {
                                 Text(hint)
                                     .font(.footnote)
@@ -621,6 +668,12 @@ struct UsageMenuCardCostSectionView: View {
                                 .font(.caption)
                             Text(tokenUsage.monthLine)
                                 .font(.caption)
+
+                            EnvironmentalImpactSectionView(
+                                lines: tokenUsage.environmentalImpactLines,
+                                hintLine: tokenUsage.environmentalImpactHintLine,
+                                textFont: .caption)
+
                             if let hint = tokenUsage.hintLine, !hint.isEmpty {
                                 Text(hint)
                                     .font(.footnote)
