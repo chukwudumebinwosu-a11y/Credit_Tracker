@@ -51,6 +51,7 @@ public enum UsageProvider: String, CaseIterable, Sendable, Codable {
     case groq
     case llmproxy
     case deepgram
+    case poe
 }
 
 // swiftformat:enable sortDeclarations
@@ -102,6 +103,7 @@ public enum IconStyle: Sendable, CaseIterable {
     case groq
     case llmproxy
     case deepgram
+    case poe
     case combined
 }
 
