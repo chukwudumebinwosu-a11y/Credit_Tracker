@@ -578,6 +578,7 @@ extension UsageStore {
             guard let snapshot else { return }
             let backfilled = snapshot.backfillingResetTimes(from: self.lastKnownResetSnapshots[.codex])
             self.handleSessionQuotaTransition(provider: .codex, snapshot: backfilled)
+            self.handleProviderSubscriptionReminders(provider: .codex)
             self.lastKnownResetSnapshots[.codex] = backfilled
             self.snapshots[.codex] = backfilled
             if let sourceLabel {
@@ -590,6 +591,7 @@ extension UsageStore {
             await self.recordPlanUtilizationHistorySample(provider: .codex, snapshot: backfilled)
             self.recordCodexHistoricalSampleIfNeeded(snapshot: backfilled)
         case let .failure(error):
+            self.handleProviderSubscriptionReminders(provider: .codex)
             guard let message = self.tokenAccountErrorMessage(error) else {
                 self.errors[.codex] = nil
                 return
@@ -628,6 +630,7 @@ extension UsageStore {
                 let backfilled = labeled.backfillingResetTimes(from: self.lastKnownResetSnapshots[provider])
                 self.handleQuotaWarningTransitions(provider: provider, snapshot: backfilled)
                 self.handleSessionQuotaTransition(provider: provider, snapshot: backfilled)
+                self.handleProviderSubscriptionReminders(provider: provider)
                 self.lastKnownResetSnapshots[provider] = backfilled
                 self.snapshots[provider] = backfilled
                 self.lastSourceLabels[provider] = result.sourceLabel
@@ -641,6 +644,7 @@ extension UsageStore {
                 account: account)
         case let .failure(error):
             await MainActor.run {
+                self.handleProviderSubscriptionReminders(provider: provider)
                 guard let message = self.tokenAccountErrorMessage(error) else {
                     self.errors[provider] = nil
                     return

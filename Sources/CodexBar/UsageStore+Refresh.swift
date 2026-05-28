@@ -108,6 +108,7 @@ extension UsageStore {
                 let backfilled = scoped.backfillingResetTimes(from: self.lastKnownResetSnapshots[provider])
                 self.handleQuotaWarningTransitions(provider: provider, snapshot: backfilled)
                 self.handleSessionQuotaTransition(provider: provider, snapshot: backfilled)
+                self.handleProviderSubscriptionReminders(provider: provider)
                 self.lastKnownResetSnapshots[provider] = backfilled
                 self.snapshots[provider] = backfilled
                 if let tokenSnapshot = self.tokenSnapshot(fromProviderSnapshot: backfilled, provider: provider) {
@@ -153,6 +154,9 @@ extension UsageStore {
             }
             if shouldConsumeClaudeKeychainFingerprint {
                 _ = await Self.consumeClaudeKeychainFingerprintChangeWithoutPrompt()
+            }
+            await MainActor.run {
+                self.handleProviderSubscriptionReminders(provider: provider)
             }
             await self.handleProviderFetchFailure(provider: provider, error: error)
         }

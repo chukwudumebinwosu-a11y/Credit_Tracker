@@ -87,6 +87,8 @@ public struct ProviderConfig: Codable, Sendable, Identifiable {
     public var tokenAccounts: ProviderTokenAccountData?
     public var codexActiveSource: CodexActiveSource?
     public var quotaWarnings: QuotaWarningConfig?
+    public var subscriptionSnapshot: ProviderSubscriptionSnapshot?
+    public var subscriptionReminderState: [String: ProviderSubscriptionReminderState]?
     public var kiloKnownOrganizations: [KiloOrganization]?
     public var kiloEnabledOrganizationIDs: [String]?
 
@@ -105,6 +107,8 @@ public struct ProviderConfig: Codable, Sendable, Identifiable {
         tokenAccounts: ProviderTokenAccountData? = nil,
         codexActiveSource: CodexActiveSource? = nil,
         quotaWarnings: QuotaWarningConfig? = nil,
+        subscriptionSnapshot: ProviderSubscriptionSnapshot? = nil,
+        subscriptionReminderState: [String: ProviderSubscriptionReminderState]? = nil,
         kiloKnownOrganizations: [KiloOrganization]? = nil,
         kiloEnabledOrganizationIDs: [String]? = nil)
     {
@@ -122,6 +126,8 @@ public struct ProviderConfig: Codable, Sendable, Identifiable {
         self.tokenAccounts = tokenAccounts
         self.codexActiveSource = codexActiveSource
         self.quotaWarnings = quotaWarnings
+        self.subscriptionSnapshot = subscriptionSnapshot
+        self.subscriptionReminderState = subscriptionReminderState
         self.kiloKnownOrganizations = kiloKnownOrganizations
         self.kiloEnabledOrganizationIDs = kiloEnabledOrganizationIDs
     }
