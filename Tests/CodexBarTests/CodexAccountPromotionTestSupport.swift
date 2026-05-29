@@ -82,6 +82,7 @@ final class CodexAccountPromotionTestContainer {
     func makeService(
         store: (any ManagedCodexAccountStoring)? = nil,
         liveAuthSwapper: (any CodexLiveAuthSwapping)? = nil,
+        appServerDaemonReloader: (any CodexAppServerDaemonReloading)? = nil,
         activeSourceWriter: (any CodexActiveSourceWriting)? = nil,
         snapshotLoader: (any CodexAccountReconciliationSnapshotLoading)? = nil,
         accountScopedRefresher: (any CodexAccountScopedRefreshing)? = nil)
@@ -96,6 +97,7 @@ final class CodexAccountPromotionTestContainer {
                 ?? SettingsStoreCodexAccountReconciliationSnapshotLoader(settingsStore: self.settings),
             authMaterialReader: DefaultCodexAuthMaterialReader(),
             liveAuthSwapper: liveAuthSwapper ?? DefaultCodexLiveAuthSwapper(),
+            appServerDaemonReloader: appServerDaemonReloader ?? RecordingCodexAppServerDaemonReloader(),
             activeSourceWriter: activeSourceWriter
                 ?? SettingsStoreCodexActiveSourceWriter(settingsStore: self.settings),
             accountScopedRefresher: accountScopedRefresher
@@ -449,6 +451,20 @@ final class RecordingCodexLiveAuthSwapper: CodexLiveAuthSwapping, @unchecked Sen
         self.swappedData.append(data)
         try self.onSwap?(data, liveHomeURL)
         try self.base.swapLiveAuthData(data, liveHomeURL: liveHomeURL)
+    }
+}
+
+final class RecordingCodexAppServerDaemonReloader: CodexAppServerDaemonReloading, @unchecked Sendable {
+    var reloadCallCount = 0
+    var outcome: CodexAppServerDaemonReloadOutcome
+
+    init(outcome: CodexAppServerDaemonReloadOutcome = .notRunning) {
+        self.outcome = outcome
+    }
+
+    func reloadAfterAuthPromotion() async -> CodexAppServerDaemonReloadOutcome {
+        self.reloadCallCount += 1
+        return self.outcome
     }
 }
 

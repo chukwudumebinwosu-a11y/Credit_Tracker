@@ -1033,3 +1033,7 @@
 "Clear" = "清除";
 "No matching providers" = "没有匹配的提供商";
 "Search providers" = "搜索提供商";
+"System account switched" = "系统账户已切换";
+"The Codex CLI system account changed immediately. If the Codex desktop app is open, quit and reopen it so it picks up the new account." = "Codex CLI 系统账户已立即切换。如果 Codex 桌面应用已打开，请退出并重新打开，使其使用新账户。";
+"The system account was switched, but CodexBar could not restart the configured Codex background service. If the Codex desktop app is open, quit and reopen it, then restart your configured Codex background service before using app-server-backed sessions." = "系统账户已切换，但 CodexBar 无法重启已配置的 Codex 后台服务。如果 Codex 桌面应用已打开，请退出并重新打开；然后在使用基于 app-server 的会话前，重启已配置的 Codex 后台服务。";
+"Last output:" = "最后输出：";

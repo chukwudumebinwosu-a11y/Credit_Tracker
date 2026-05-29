@@ -1058,3 +1058,7 @@
 "Clear" = "Rensa";
 "No matching providers" = "Inga matchande leverantörer";
 "Search providers" = "Sök leverantörer";
+"System account switched" = "Systemkontot har bytts";
+"The Codex CLI system account changed immediately. If the Codex desktop app is open, quit and reopen it so it picks up the new account." = "Codex CLI-systemkontot byttes direkt. Om Codex-skrivbordsappen är öppen, avsluta och öppna den igen så att den använder det nya kontot.";
+"The system account was switched, but CodexBar could not restart the configured Codex background service. If the Codex desktop app is open, quit and reopen it, then restart your configured Codex background service before using app-server-backed sessions." = "Systemkontot har bytts, men CodexBar kunde inte starta om den konfigurerade Codex-bakgrundstjänsten. Om Codex-skrivbordsappen är öppen, avsluta och öppna den igen och starta sedan om den konfigurerade Codex-bakgrundstjänsten innan du använder app-server-baserade sessioner.";
+"Last output:" = "Senaste utdata:";

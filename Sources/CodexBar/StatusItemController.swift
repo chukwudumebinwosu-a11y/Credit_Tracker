@@ -46,6 +46,12 @@ final class StatusItemController: NSObject, NSMenuDelegate, StatusItemControllin
     }
 
     #if DEBUG
+    static var loginAlertHandlerForTesting: ((String, String) -> Void)?
+
+    static func setLoginAlertHandlerForTesting(_ handler: ((String, String) -> Void)?) {
+        self.loginAlertHandlerForTesting = handler
+    }
+
     static func setMenuRefreshEnabledForTesting(_ enabled: Bool) {
         self.menuRefreshEnabled = enabled
     }

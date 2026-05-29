@@ -916,3 +916,7 @@
 "Clear" = "Esborra";
 "No matching providers" = "No hi ha proveïdors coincidents";
 "Search providers" = "Cerca proveïdors";
+"System account switched" = "Compte del sistema canviat";
+"The Codex CLI system account changed immediately. If the Codex desktop app is open, quit and reopen it so it picks up the new account." = "El compte del sistema de Codex CLI ha canviat immediatament. Si l'app d'escriptori de Codex és oberta, tanca-la i torna-la a obrir perquè agafi el compte nou.";
+"The system account was switched, but CodexBar could not restart the configured Codex background service. If the Codex desktop app is open, quit and reopen it, then restart your configured Codex background service before using app-server-backed sessions." = "El compte del sistema s'ha canviat, però CodexBar no ha pogut reiniciar el servei en segon pla de Codex configurat. Si l'app d'escriptori de Codex és oberta, tanca-la i torna-la a obrir; després reinicia el servei de Codex configurat abans d'utilitzar sessions basades en app-server.";
+"Last output:" = "Última sortida:";

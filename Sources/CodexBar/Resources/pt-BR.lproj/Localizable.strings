@@ -1059,3 +1059,7 @@
 "Clear" = "Limpar";
 "No matching providers" = "Nenhum provedor correspondente";
 "Search providers" = "Buscar provedores";
+"System account switched" = "Conta do sistema trocada";
+"The Codex CLI system account changed immediately. If the Codex desktop app is open, quit and reopen it so it picks up the new account." = "A conta do sistema do Codex CLI foi trocada imediatamente. Se o app de desktop do Codex estiver aberto, encerre e abra de novo para ele usar a nova conta.";
+"The system account was switched, but CodexBar could not restart the configured Codex background service. If the Codex desktop app is open, quit and reopen it, then restart your configured Codex background service before using app-server-backed sessions." = "A conta do sistema foi trocada, mas o CodexBar não conseguiu reiniciar o serviço em segundo plano configurado do Codex. Se o app de desktop do Codex estiver aberto, encerre e abra de novo; depois reinicie o serviço configurado do Codex antes de usar sessões baseadas no app-server.";
+"Last output:" = "Última saída:";

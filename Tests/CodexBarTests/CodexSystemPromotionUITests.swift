@@ -41,6 +41,70 @@ struct CodexSystemPromotionUITests {
     }
 
     @Test
+    func `promotion coordinator refreshes as user initiated work`() async throws {
+        let container = try CodexAccountPromotionTestContainer(
+            suiteName: "CodexSystemPromotionUITests-coordinator-user-initiated")
+        defer { container.tearDown() }
+
+        let target = try container.createManagedAccount(
+            persistedEmail: "managed@example.com",
+            authAccountID: "acct-managed")
+        try container.persistAccounts([target])
+        _ = try container.writeLiveOAuthAuthFile(email: "live@example.com", accountID: "acct-live")
+
+        var observedInteraction: ProviderInteraction?
+        let refresher = ClosureCodexAccountScopedRefresher { _ in
+            observedInteraction = ProviderInteractionContext.current
+        }
+        let coordinator = CodexAccountPromotionCoordinator(
+            service: container.makeService(accountScopedRefresher: refresher))
+
+        let result = await coordinator.promote(managedAccountID: target.id)
+
+        guard case .success = result else {
+            Issue.record("Expected successful promotion")
+            throw PromotionTestError.unexpectedDisposition
+        }
+        #expect(observedInteraction == .userInitiated)
+    }
+
+    @Test
+    func `promotion coordinator surfaces daemon restart failure after auth mutation`() async throws {
+        let container = try CodexAccountPromotionTestContainer(
+            suiteName: "CodexSystemPromotionUITests-daemon-restart-failure")
+        defer { container.tearDown() }
+
+        let target = try container.createManagedAccount(
+            persistedEmail: "managed@example.com",
+            authAccountID: "acct-managed")
+        try container.persistAccounts([target])
+        _ = try container.writeLiveOAuthAuthFile(email: "live@example.com", accountID: "acct-live")
+        let daemonReloader = RecordingCodexAppServerDaemonReloader(outcome: .failed("restart exploded"))
+        let coordinator = CodexAccountPromotionCoordinator(
+            service: container.makeService(appServerDaemonReloader: daemonReloader))
+
+        let result = await coordinator.promote(managedAccountID: target.id)
+
+        let error: CodexSystemAccountPromotionUserFacingError
+        switch result {
+        case .success:
+            Issue.record("Expected daemon restart warning after promotion")
+            throw PromotionTestError.unexpectedDisposition
+        case let .failure(value):
+            error = value
+        }
+
+        #expect(error.title == "System account switched")
+        #expect(error.message.contains("could not restart the configured Codex background service"))
+        #expect(error.message.contains("quit and reopen"))
+        #expect(error.message.contains("restart exploded"))
+        #expect(coordinator.userFacingError == error)
+        #expect(daemonReloader.reloadCallCount == 1)
+        #expect(try container.liveAuthData() == container.managedAuthData(for: target))
+        #expect(container.settings.codexActiveSource == .liveSystem)
+    }
+
+    @Test
     func `promotion coordinator blocks while live reauthentication is running`() async throws {
         let container = try CodexAccountPromotionTestContainer(
             suiteName: "CodexSystemPromotionUITests-coordinator-live-reauth")
