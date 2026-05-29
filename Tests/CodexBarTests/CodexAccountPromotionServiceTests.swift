@@ -18,16 +18,20 @@ struct CodexAccountPromotionServiceTests {
         try container.persistAccounts([target])
         container.settings.codexActiveSource = .managedAccount(id: target.id)
         try container.removeLiveAuthFile()
+        let daemonReloader = RecordingCodexAppServerDaemonReloader(outcome: .restarted)
 
         let targetAuthData = try container.managedAuthData(for: target)
-        let result = try await container.makeService().promoteManagedAccount(id: target.id)
+        let result = try await container.makeService(appServerDaemonReloader: daemonReloader)
+            .promoteManagedAccount(id: target.id)
         let accounts = try container.loadAccounts().accounts
 
         #expect(result.targetManagedAccountID == target.id)
         #expect(result.outcome == .promoted)
         #expect(result.displacedLiveDisposition == .none)
         #expect(result.didMutateLiveAuth)
+        #expect(result.appServerDaemonReloadOutcome == .restarted)
         #expect(result.resultingActiveSource == .liveSystem)
+        #expect(daemonReloader.reloadCallCount == 1)
         #expect(try container.liveAuthData() == targetAuthData)
         #expect(accounts.count == 1)
         #expect(accounts.first?.id == target.id)
@@ -228,15 +232,19 @@ struct CodexAccountPromotionServiceTests {
         let liveAuthData = try container.writeLiveOAuthAuthFile(
             email: "alpha@example.com",
             accountID: "acct-alpha")
+        let daemonReloader = RecordingCodexAppServerDaemonReloader(outcome: .restarted)
 
-        let result = try await container.makeService().promoteManagedAccount(id: target.id)
+        let result = try await container.makeService(appServerDaemonReloader: daemonReloader)
+            .promoteManagedAccount(id: target.id)
 
         #expect(result.outcome == .convergedNoOp)
         #expect(result.displacedLiveDisposition == .none)
         #expect(result.didMutateLiveAuth == false)
+        #expect(result.appServerDaemonReloadOutcome == .notNeeded)
         #expect(try container.liveAuthData() == liveAuthData)
         #expect(try container.loadAccounts().accounts.count == 1)
         #expect(container.settings.codexActiveSource == .liveSystem)
+        #expect(daemonReloader.reloadCallCount == 0)
     }
 
     @Test
@@ -419,6 +427,7 @@ struct CodexAccountPromotionServiceTests {
             snapshotLoader: SettingsStoreCodexAccountReconciliationSnapshotLoader(settingsStore: container.settings),
             authMaterialReader: DefaultCodexAuthMaterialReader(),
             liveAuthSwapper: DefaultCodexLiveAuthSwapper(),
+            appServerDaemonReloader: RecordingCodexAppServerDaemonReloader(),
             activeSourceWriter: SettingsStoreCodexActiveSourceWriter(settingsStore: container.settings),
             accountScopedRefresher: UsageStoreCodexAccountScopedRefresher(usageStore: container.usageStore),
             baseEnvironment: container.baseEnvironment,

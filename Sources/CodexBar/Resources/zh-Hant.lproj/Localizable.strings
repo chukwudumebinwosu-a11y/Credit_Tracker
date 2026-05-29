@@ -929,3 +929,7 @@
 "Clear" = "清除";
 "No matching providers" = "沒有相符的提供者";
 "Search providers" = "搜尋提供者";
+"System account switched" = "系統帳號已切換";
+"The Codex CLI system account changed immediately. If the Codex desktop app is open, quit and reopen it so it picks up the new account." = "Codex CLI 系統帳號已立即切換。如果 Codex 桌面應用程式已開啟，請結束並重新開啟，讓它使用新帳號。";
+"The system account was switched, but CodexBar could not restart the configured Codex background service. If the Codex desktop app is open, quit and reopen it, then restart your configured Codex background service before using app-server-backed sessions." = "系統帳號已切換，但 CodexBar 無法重新啟動已設定的 Codex 背景服務。如果 Codex 桌面應用程式已開啟，請結束並重新開啟；然後在使用以 app-server 為基礎的工作階段前，重新啟動已設定的 Codex 背景服務。";
+"Last output:" = "最後輸出：";

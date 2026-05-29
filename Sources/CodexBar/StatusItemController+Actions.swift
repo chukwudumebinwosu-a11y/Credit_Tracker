@@ -213,10 +213,20 @@ extension StatusItemController: StatusItemMenuPersistentActionDelegate {
             return
         }
 
+        self.closeMenuHierarchyForAction(sender.menu)
         Task { @MainActor [weak self] in
             guard let self else { return }
             let result = await self.codexAccountPromotionCoordinator.promote(managedAccountID: managedAccountID)
-            if case let .failure(error) = result {
+            self.applyIcon(phase: nil)
+            switch result {
+            case .success:
+                self.presentLoginAlert(
+                    title: L("System account switched"),
+                    message: L(
+                        "The Codex CLI system account changed immediately. If the Codex desktop app is open, " +
+                            "quit and reopen it so it picks up the new account."))
+            case let .failure(error):
+                await Task.yield()
                 self.presentLoginAlert(title: error.title, message: error.message)
             }
         }
@@ -507,6 +517,12 @@ extension StatusItemController: StatusItemMenuPersistentActionDelegate {
     }
 
     func presentLoginAlert(title: String, message: String) {
+        #if DEBUG
+        if let handler = Self.loginAlertHandlerForTesting {
+            handler(title, message)
+            return
+        }
+        #endif
         let alert = NSAlert()
         alert.messageText = L(title)
         alert.informativeText = L(message)
