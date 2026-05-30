@@ -613,6 +613,7 @@
 "metric_pref_tertiary" = "Tertiary";
 "metric_pref_extra_usage" = "Extra usage";
 "metric_pref_average" = "Average";
+"metric_pref_reset_time" = "Reset time";
 
 /* Display modes */
 "display_mode_percent" = "Percent";

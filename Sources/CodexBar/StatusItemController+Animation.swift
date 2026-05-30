@@ -673,6 +673,16 @@ extension StatusItemController {
             return spend
         }
 
+        if self.settings.menuBarMetricPreference(for: provider, snapshot: snapshot) == .resetTime {
+            let window = self.menuBarPercentWindow(for: provider, snapshot: snapshot)
+            if let text = MenuBarDisplayText.resetTimeText(
+                window: window, providerCost: snapshot?.providerCost)
+            {
+                return text
+            }
+            // Falls through to default percent/pace display when resetsAt is unavailable
+        }
+
         let percentWindow = self.menuBarPercentWindow(for: provider, snapshot: snapshot)
         let mode = self.settings.menuBarDisplayMode
         let now = Date()
