@@ -565,6 +565,13 @@ struct ProvidersPane: View {
                     id: MenuBarMetricPreference.average.rawValue,
                     title: String(format: L("metric_average"), metadata.sessionLabel, metadata.weeklyLabel)))
             }
+            let supportsResetTime = self.settings.menuBarMetricSupportsResetTime(
+                for: provider, snapshot: snapshot)
+            if supportsResetTime {
+                metricOptions.append(ProviderSettingsPickerOption(
+                    id: MenuBarMetricPreference.resetTime.rawValue,
+                    title: MenuBarMetricPreference.resetTime.label))
+            }
             options = metricOptions
         }
         return ProviderSettingsPickerDescriptor(

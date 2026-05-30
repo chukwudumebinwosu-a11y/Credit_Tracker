@@ -29,6 +29,8 @@ enum MenuBarMetricWindowResolver {
             return Self.averageWindow(provider: provider, snapshot: snapshot, supportsAverage: supportsAverage)
         case .automatic:
             return Self.automaticWindow(provider: provider, snapshot: snapshot)
+        case .resetTime:
+            return Self.automaticWindow(provider: provider, snapshot: snapshot)
         }
     }
 

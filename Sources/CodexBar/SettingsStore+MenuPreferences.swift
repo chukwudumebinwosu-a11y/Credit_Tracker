@@ -10,7 +10,7 @@ extension SettingsStore {
             let raw = self.menuBarMetricPreferencesRaw[provider.rawValue] ?? ""
             let preference = MenuBarMetricPreference(rawValue: raw) ?? .automatic
             switch preference {
-            case .automatic, .primary:
+            case .automatic, .primary, .resetTime:
                 return preference
             case .secondary, .average, .tertiary, .extraUsage:
                 return .automatic
@@ -37,7 +37,7 @@ extension SettingsStore {
         }
         if provider == .openrouter {
             switch preference {
-            case .automatic, .primary:
+            case .automatic, .primary, .resetTime:
                 self.menuBarMetricPreferencesRaw[provider.rawValue] = preference.rawValue
             case .secondary, .average, .tertiary, .extraUsage:
                 self.menuBarMetricPreferencesRaw[provider.rawValue] = MenuBarMetricPreference.automatic.rawValue
@@ -80,6 +80,16 @@ extension SettingsStore {
         return cost.limit > 0
     }
 
+    func menuBarMetricSupportsResetTime(for provider: UsageProvider, snapshot: UsageSnapshot?) -> Bool {
+        if Self.isBalanceOnlyProvider(provider) { return false }
+        guard let snapshot else { return false }
+        if snapshot.primary?.resetsAt != nil { return true }
+        if snapshot.secondary?.resetsAt != nil { return true }
+        if snapshot.tertiary?.resetsAt != nil { return true }
+        if snapshot.providerCost?.resetsAt != nil { return true }
+        return false
+    }
+
     func menuBarMetricPreference(for provider: UsageProvider, snapshot: UsageSnapshot?) -> MenuBarMetricPreference {
         let preference = self.menuBarMetricPreference(for: provider)
         if preference == .tertiary,
@@ -89,6 +99,11 @@ extension SettingsStore {
         }
         if preference == .extraUsage,
            !self.menuBarMetricSupportsExtraUsage(for: provider, snapshot: snapshot)
+        {
+            return .automatic
+        }
+        if preference == .resetTime,
+           !self.menuBarMetricSupportsResetTime(for: provider, snapshot: snapshot)
         {
             return .automatic
         }

@@ -34,4 +34,13 @@ enum MenuBarDisplayText {
             return "\(percent) · \(paceText)"
         }
     }
+
+    static func resetTimeText(
+        window: RateWindow?,
+        providerCost: ProviderCostSnapshot?) -> String?
+    {
+        let date = window?.resetsAt ?? providerCost?.resetsAt
+        guard let date else { return nil }
+        return "↻ \(UsageFormatter.resetDescription(from: date))"
+    }
 }

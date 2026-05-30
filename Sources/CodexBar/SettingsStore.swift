@@ -45,6 +45,7 @@ enum MenuBarMetricPreference: String, CaseIterable, Identifiable {
     case tertiary
     case extraUsage
     case average
+    case resetTime
 
     var id: String {
         self.rawValue
@@ -58,6 +59,7 @@ enum MenuBarMetricPreference: String, CaseIterable, Identifiable {
         case .tertiary: L("metric_pref_tertiary")
         case .extraUsage: L("metric_pref_extra_usage")
         case .average: L("metric_pref_average")
+        case .resetTime: L("metric_pref_reset_time")
         }
     }
 }
